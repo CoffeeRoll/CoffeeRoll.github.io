@@ -1,0 +1,11 @@
+# Skills on the About page
+- group: Languages
+  items: [C#, Java, C++, HTML, CSS, TypeScript, JavaScript, SQL, PHP, Python, Lua, Ruby]
+- group: Technologies
+  items: [Git, Kubernetes, Docker, Helm, ASP.NET]
+- group: Applications
+  items: [Visual Studio, VS Code, Inkscape]
+- group: Operating systems
+  items: [Windows, macOS, Debian, Ubuntu, Red Hat]
+- group: Misc
+  items: [Raspberry Pi, Arduino, Crochet]

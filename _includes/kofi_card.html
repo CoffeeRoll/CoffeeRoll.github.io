@@ -1,0 +1,10 @@
+{%- if site.kofi_username -%}
+<aside class="kofi-card">
+  <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="56" height="56">
+  <div>
+    <h2>{{ include.title | default: "Like what's brewing here?" }}</h2>
+    <p>{{ include.text | default: "If something here helped you out, you can buy me a coffee on Ko-fi. It keeps the projects going." }}</p>
+  </div>
+  {% include kofi_button.html %}
+</aside>
+{%- endif -%}

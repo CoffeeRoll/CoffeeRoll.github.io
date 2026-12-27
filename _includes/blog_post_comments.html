@@ -1,21 +1,23 @@
-{% if page.comments %}
-<script>
+{%- if site.disqus_shortname -%}
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">Comments</h2>
+  {%- if page.comments %}
+  <div id="disqus_thread"></div>
+  <script>
     var disqus_config = function () {
-        this.page.url = "{{ site.url }}{{ page.url }}";
-        this.page.identifier = "{{ page.id }}"; 
+      this.page.url = "{{ page.url | absolute_url }}";
+      this.page.identifier = "{{ page.id }}";
     };
-
-    (function () { /* DON'T EDIT BELOW THIS LINE */
-        var d = document,
-            s = d.createElement('script');
-        s.src = 'https://{{ site.disqus_shortname }}.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://{{ site.disqus_shortname }}.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
     })();
-</script>
-<noscript>Please enable JavaScript to view the
-    <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
-</noscript>
-{% else %}
-<p> Comments have been disabled for this post. </p>
-{% endif %}
+  </script>
+  <noscript>Turn on JavaScript to see the <a href="https://disqus.com/?ref_noscript">comments, powered by Disqus</a>.</noscript>
+  {%- else %}
+  <p class="muted">Comments are turned off for this post.</p>
+  {%- endif %}
+</section>
+{%- endif -%}

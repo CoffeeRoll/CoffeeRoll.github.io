@@ -1,0 +1,18 @@
+---
+layout: page
+title: Categories
+permalink: /blog/categories/
+---
+<ul class="category-list">
+{%- assign cats = site.categories | sort %}
+{%- for cat in cats %}
+  <li id="{{ cat[0] | slugify }}">
+    <h2><a href="{{ cat[0] | slugify | prepend: '/blog/categories/' | append: '/' | relative_url }}">{{ cat[0] }}</a> <span class="count">{{ cat[1].size }}</span></h2>
+    <ul>
+    {%- for post in cat[1] %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <time class="muted" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></li>
+    {%- endfor %}
+    </ul>
+  </li>
+{%- endfor %}
+</ul>
