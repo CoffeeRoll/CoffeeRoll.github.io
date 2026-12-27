@@ -1,0 +1,5 @@
+{%- if site.kofi_username -%}
+<a class="btn btn-kofi{% if include.small %} btn-sm{% endif %}" href="https://ko-fi.com/{{ site.kofi_username }}" target="_blank" rel="noopener">
+  {% include icon.html name="kofi" %}<span>{{ include.label | default: "Support me on Ko-fi" }}</span>
+</a>
+{%- endif -%}

@@ -1,0 +1,10 @@
+# Projects shown on the home page and the About page
+- title: Fursuit head designer
+  url: /fursuit/
+  image: /assets/img/projects/fursuit-designer.jpg
+  kind: Web app
+  description: >-
+    Design a fursuit head in 3D, from a preset or from scratch, then get a
+    printable sewing pattern for the foam and the fur, a step-by-step build
+    guide, or 3D-printable base parts.
+  cta: Open the designer

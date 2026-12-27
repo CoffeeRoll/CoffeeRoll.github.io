@@ -1,23 +1,62 @@
 ---
-layout: full-width
+layout: default
+body_class: home
 ---
-
-<script>
-  $(document).ready(function() {
-    fetch("./assets/data/typetexts.json")
-    .then(response => {
-      return response.json();
-    })
-    .then(data => {
-      $("#typewriteText").typewrite({
-      actions: [{ type: data.typetexts[Math.floor(Math.random() * data.typetexts.length)] }]
-    });
-    });
-  });
-</script>
-
-    <!-- hero section-->
-    {%- include hero.html -%}
-    <div class="col-lg-8 offset-md-2">
-      {%- include recent_articles.html -%}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Welcome to</p>
+      <h1>{{ site.author }}'s Café</h1>
+      <p class="typewriter" aria-live="polite"><span data-typewriter data-src="{{ '/assets/data/typetexts.json' | relative_url }}">Mmm, fresh brewed Java</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-bio">{{ site.author_bio }}</p>
+      <div class="hero-actions">
+        {%- assign featured = site.data.projects | first %}
+        <a class="btn btn-primary" href="{{ featured.url | relative_url }}">{{ featured.cta }} {% include icon.html name="arrow-right" %}</a>
+        <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      </div>
     </div>
+    <div class="hero-art">
+      <img class="hero-photo" src="{{ site.hero_cover_img | prepend: '/assets/img/' | relative_url }}" alt="Pastries on a café counter" width="1400" height="933">
+      <img class="hero-badge" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="96" height="96">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Things I've made</h2>
+    </div>
+    {%- for project in site.data.projects %}
+    <a class="project-card" href="{{ project.url | relative_url }}">
+      <div class="project-img"><img src="{{ project.image | relative_url }}" alt="Screenshot of the {{ project.title | downcase }}" loading="lazy" width="1280" height="800"></div>
+      <div class="project-body">
+        <p class="meta"><span class="chip">{{ project.kind }}</span></p>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <span class="link-arrow">{{ project.cta }} {% include icon.html name="arrow-right" %}</span>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Recent posts</h2>
+      <a class="link-arrow" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow-right" %}</a>
+    </div>
+    <div class="post-grid">
+      {%- for post in site.posts limit:3 %}
+      {% include post_card.html post=post %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% include kofi_card.html %}
+  </div>
+</section>

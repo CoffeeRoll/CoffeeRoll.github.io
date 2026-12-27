@@ -1,5 +1,20 @@
-<footer>
-    <p> Powered by<a href="https://github.com/sujaykundu777/devlopr-jekyll"> devlopr jekyll</a>. Hosted with <a href="https://pages.github.com">Github Pages</a>. Subscribe via
-        <a href="{{ " /feed.xml " | prepend: site.baseurl }}">RSS</a>
-    </p>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="28" height="28">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      {%- for item in site.nav %}
+      <a href="{{ item.url | relative_url }}">{{ item.text }}</a>
+      {%- endfor %}
+      {%- if site.kofi_username %}
+      <a href="https://ko-fi.com/{{ site.kofi_username }}" target="_blank" rel="noopener">{% include icon.html name="kofi" %}Ko-fi</a>
+      {%- endif %}
+      {%- if site.github_username %}
+      <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">{% include icon.html name="github" %}GitHub</a>
+      {%- endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}RSS</a>
+    </nav>
+  </div>
 </footer>

@@ -1,18 +1,18 @@
 ---
 layout: default
 ---
-<div class="card">
-        <div class="col-md-8 offset-md-2 offset-md-right">
-                <h1>Author : {{ page.name }}</h1>
-                <img src="{{site.url}}{{site.baseurl}}/assets/img/authors/{{ page.avatar}}" class="author-profile-img" />
-                <p>{{ page.bio }}</p>
-
-                <h2>Post by this author</h2>
-                {%- assign author_posts = site.posts
-                  | where: "author", page.username
-                -%}
-                {%- for post in author_posts -%}
-                <li><a href="{{ post.url }}">{{ post.title }}</a></li>
-                {%- endfor -%}
-         </div>
+{%- assign author_posts = site.posts | where: "author", page.username -%}
+<div class="container page">
+  <header class="page-head author-head">
+    <img class="avatar" src="{{ site.author_avatar | prepend: '/assets/img/' | relative_url }}" alt="" width="88" height="88">
+    <div>
+      <h1 class="page-title">{{ page.name }}</h1>
+      <p class="lead">{{ page.bio | default: site.author_bio }} <a href="{{ '/about/' | relative_url }}">More about me</a></p>
     </div>
+  </header>
+  <div class="post-grid">
+    {%- for post in author_posts %}
+    {% include post_card.html post=post %}
+    {%- endfor %}
+  </div>
+</div>

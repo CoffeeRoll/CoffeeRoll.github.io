@@ -1,66 +1,32 @@
 ---
 layout: default
 ---
-<div class="col-lg-12">
- <div class="row justify-content-center">
-      <div class="col-lg-8">
-              <ul>
-                  <div class="row">
-                      {% for post in paginator.posts %}
-                      <a href="{{ post.url | prepend: site.baseurl }}" data-disqus-identifier="{{ post.url }}">
-                        <div class="card blog-post">
-                            <img class="card-img-top" src="{{site.url}}{{site.baseurl}}{{ post.thumbnail }}" alt="{{ post.title }}">
-                          
-                            <div class="card-body center">
-                                <!-- <img src="{{site.url}}{{site.baseurl}}/assets/img/{{ site.author_logo }}" class="author-profile-img"> -->
-                                <h4 class="card-title">{{ post.title }}</h4>
-                                
-                                <h6 class="card-subtitle mb-2 text-muted">{{ post.date | date: "%b %-d, %Y" }}</h6>
-                                <p class="card-text">{{ post.summary }} </p>
-
-                                <span class="disqus-comment-count" data-disqus-identifier="{{ post.url }}"></span>
-                            </div>
-                        </div>
-                      </a>
-                      {% endfor %}
-                  </div>
-              </ul>
-
-        <div class="row center">
-          <!-- Pagination links -->
-          {% if paginator.total_pages > 1 %}
-            <ul class="pagination pagination-sm">
-              {% if paginator.previous_page %}
-                <li class="pagination-link"><a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo;</a></li>
-              {% else %}
-                <li class="pagination-link disabled"><span aria-hidden="true">&laquo;</span></li>
-              {% endif %}
-
-              <li class="pagination-link" ><a href="/blog">First</a></li>
-
-              {% for page in (1..paginator.total_pages) %}
-                {% if page == paginator.page %}
-             <li class="disabled pagination-link"><span><b>{{ page }}</b></span></li>
-                {% elsif page == 1 %}
-                  <li class="pagination-link"><a href="/blog">{{ page }}</a></li>
-                {% else %}
-                  <li class="pagination-link"><a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a></li>
-                {% endif %}
-              {% endfor %}
-
-              <li class="pagination-link"><a href="/blog/page/{{ paginator.total_pages }}/#/">Last</a></li>
-
-              {% if paginator.next_page %}
-                <li class="pagination-link"><a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">&raquo;</a></li>
-              {% else %}
-                <li class="disabled pagination-link"><span>&raquo;</span></li>
-              {% endif %}
-            </ul>
-          {% endif %}
-      </div>
-
-    </div>
-    {%- include blog_sidebar.html -%}
-
- </div>
+<div class="container page">
+  <header class="page-head">
+    <h1 class="page-title">{{ page.title | default: "Blog" }}</h1>
+    <p class="lead">Projects, notes, and the occasional recipe. I promise this isn't a food blog.</p>
+    <nav class="chip-row" aria-label="Categories">
+      <a class="chip chip-lg" href="{{ '/blog/' | relative_url }}" aria-current="page">All</a>
+      {%- assign cats = site.categories | sort %}
+      {%- for cat in cats %}
+      <a class="chip chip-lg" href="{{ cat[0] | slugify | prepend: '/blog/categories/' | append: '/' | relative_url }}">{{ cat[0] }} <span class="count">{{ cat[1].size }}</span></a>
+      {%- endfor %}
+    </nav>
+  </header>
+  <div class="post-grid">
+    {%- for post in paginator.posts %}
+    {% include post_card.html post=post %}
+    {%- endfor %}
+  </div>
+  {%- if paginator.total_pages > 1 %}
+  <nav class="pagination" aria-label="Pages">
+    {%- if paginator.previous_page %}
+    <a class="btn btn-ghost" href="{{ paginator.previous_page_path | relative_url }}">{% include icon.html name="arrow-left" %} Newer</a>
+    {%- else %}<span></span>{%- endif %}
+    <span class="muted">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+    {%- if paginator.next_page %}
+    <a class="btn btn-ghost" href="{{ paginator.next_page_path | relative_url }}">Older {% include icon.html name="arrow-right" %}</a>
+    {%- else %}<span></span>{%- endif %}
+  </nav>
+  {%- endif %}
 </div>

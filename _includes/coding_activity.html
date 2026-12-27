@@ -1,5 +1,4 @@
-<!-- Wakatime ( Replace with your own wakatime embed config at https://wakatime.com )-->
-
-<!-- Days Coded -->
-<!-- Need to do the formatting stupidly to get the graphic to scale properly -->
-<div class="code-activity"></div>
+{%- comment -%} The WakaTime chart scales reliably as a background image (see the site's history), so it's drawn that way. {%- endcomment -%}
+{%- if site.wakatime_chart -%}
+<div class="coding-activity" role="img" aria-label="Chart of {{ site.author }}'s recent coding activity, from WakaTime" style="background-image: url('{{ site.wakatime_chart }}')"></div>
+{%- endif -%}

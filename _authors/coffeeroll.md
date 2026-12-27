@@ -2,8 +2,8 @@
 name: CoffeeRoll
 username: coffeeroll
 bio: null
-site: https://coffeeroll.dev
-avatar: coffeeroll.png
+site: https://coffeeroll.cafe
+avatar: logo.svg
 email: null
 social:
     - title: "github"
